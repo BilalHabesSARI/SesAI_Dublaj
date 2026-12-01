@@ -134,9 +134,9 @@ def test_cinematic_timing_lock_only_applies_to_15s_plus_and_preserves_pauses(tmp
     assert abs(blocks[2].start_ms - 12000) <= 50
 
     tr_long = (
-        "İleri düzey görev eğitimine hoş geldin. Bu operasyon Sidney'de gerçekleşti. "
-        "Hedefini sessizce ortadan kaldırman gerekecek. "
-        "Unutma; bir ICA ajanı olarak her odadaki en tehlikeli kişi sensin. İyi şanslar."
+        "Simülasyon görev brifingine hoş geldin. Bu deneme kıyı tesisinde başlıyor. "
+        "Ekipmanını kontrol edip sessizce ilerlemen gerekecek. "
+        "Unutma; ICA protokolleri gereği her adımı dikkatle planlamalısın. Başarılar."
     )
     matched_blocks, chunks = split_turkish_text_to_blocks(tr_long, blocks)
     assert len(matched_blocks) == 3

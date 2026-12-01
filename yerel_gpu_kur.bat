@@ -23,7 +23,7 @@ if not exist "%APP_DIR%\.venv\Scripts\python.exe" (
 
 echo ============================================================================
 echo  SesAI Dublaj Studyosu - Yerel NVIDIA CUDA GPU Modu Kurulumu ^(RTX 4070 12GB^)
-echo  Kurulanlar: PyTorch CUDA + faster-whisper + VoxCPM2 ^(48 kHz^) + Trendyol-TTS
+echo  Kurulanlar: PyTorch CUDA + faster-whisper + VoxCPM2 ^(48 kHz^) + Seed-VC
 echo              + Chatterbox Multilingual + Coqui XTTS v2 + Meta HTDemucs
 echo  NOT: Bu kurulum opsiyoneldir. Varsayilan Colab Pro Bulut Modu veya
 echo  ElevenLabs API icin bu kurulum gerekmez.

@@ -26,7 +26,6 @@
 
 ### 1. Çoklu Yapay Zeka Ses Motorları (Ücretsiz Yerel GPU, Colab Bulut veya API)
 * **VoxCPM2 (48 kHz — Ücretsiz Yerel / Colab):** Karakter referans sesinden yüksek doğallıkta 48 kHz ses klonlama, `CFG`, `timesteps` ve duygu/oyunculuk yönlendirmesi (`acting_prompt`).
-* **Trendyol-TTS (48 kHz):** Türkçe fonetiğe özel açık kaynak ses klonlama seçeneği.
 * **Chatterbox Multilingual & Coqui XTTS v2:** Ayarlanabilir duygu şiddeti (`exaggeration`) ve tutarlılık (`cfg_weight`).
 * **ElevenLabs API:** Hem **Multilingual v2 (TTS)** (hazır Voice ID veya otomatik anlık IVC klonlama) hem de orijinal tonlama, fısıltı ve bağırmayı birebir aktaran **Speech-to-Speech / Voice Changer (`eleven_multilingual_sts_v2`)**.
 * **Yerel Oyunculuk Dönüştürme (Seed-VC STS):** Mikrofondan veya harici ses dosyasından kendi oyunculuğunuzu kaydedip karakterin sesine dönüştürme.
@@ -72,7 +71,7 @@ python -m venv .venv
 ```
 
 ### 3. *(İsteğe Bağlı)* Yerel NVIDIA CUDA GPU Modu Kurulumu
-Ücretsiz yerel **VoxCPM2 (48 kHz)**, **Trendyol-TTS**, **faster-whisper**, **HTDemucs** ve **Seed-VC** için proje kökündeki kurulum betiğini çalıştırın:
+Ücretsiz yerel **VoxCPM2 (48 kHz)**, **faster-whisper**, **HTDemucs** ve **Seed-VC** için proje kökündeki kurulum betiğini çalıştırın:
 ```powershell
 .\yerel_gpu_kur.bat
 ```
@@ -120,12 +119,23 @@ SesAI_Dublaj/
 
 ---
 
-## ⚠️ Yasal Uyarı (Legal Disclaimer)
+## ⚠️ Yasal Uyarı (Türkçe)
 
-* Bu proje **hiçbir telifli oyun dosyası, ses kaydı, oyun arşivi (`.rpkg`, `.wwes`, `.wem`, `.wav`), harici ikili araç (`.exe`, `.dll`) veya yapay zeka model ağırlığı barındırmaz**.
-* **SesAI Dublaj Stüdyosu**, yalnızca kullanıcının **yasal olarak sahip olduğu** oyunlarda **ticari olmayan kişisel kullanım**, erişilebilirlik ve yerel dil denemeleri amacıyla geliştirilmiştir.
-* Üçüncü parti oyunların, ses motorlarının ve açık kaynak araçların (IO Interactive / HITMAN, Audiokinetic Wwise, FFmpeg, RPKG-Tool, vgmstream, ww2ogg, VoxCPM2, Chatterbox, Seed-VC, Gemini API, ElevenLabs vb.) tüm ticari marka ve telif hakları kendi hak sahiplerine aittir.
-* Oyun dosyalarında yapılan her türlü modifikasyonun ve üçüncü parti API kullanımının sorumluluğu kullanıcıya aittir; çevrimiçi/çok oyunculu koruma sistemlerine sahip oyunlarda kullanmadan önce ilgili oyunun kullanım şartlarını kontrol ediniz.
+1. **Gayri-Resmi ve Bağımsız Araç Beyanı:** **SesAI Dublaj Stüdyosu** tamamen bağımsız, topluluk odaklı ve gayri-resmi bir yazılım aracıdır. IO Interactive, HITMAN, Audiokinetic Wwise, Epic Games, Google, ElevenLabs veya adı geçen diğer hiçbir şirket, oyun ya da marka ile resmi bir bağı, ortaklığı veya onayı yoktur. Tüm ticari markalar, oyun adları ve logolar ilgili hak sahiplerinin mülkiyetindedir.
+2. **Telifli İçerik Barındırmama ve Kişisel Kullanım:** Bu depo **hiçbir telifli oyun varlığı, oyun içi ses veya diyalog dosyası, oyun arşivi (`.rpkg`, `.wwes`, `.wem`, `.wav`), yapay zekâ model ağırlığı (`.pt`, `.safetensors`, `.bin`) veya harici üçüncü parti ikili araç (`.exe`, `.dll`) barındırmaz**. Yazılım yalnızca kullanıcının **yasal olarak sahip olduğu** oyunlarda, **ticari olmayan kişisel kullanım**, erişilebilirlik ve araştırma amacıyla kullanılmak üzere tasarlanmıştır.
+3. **DRM / DMCA §1201 ve FSEK m. 72 Uyumu:** Bu yazılım hiçbir Dijital Hak Yönetimi (DRM), şifreleme, kopya koruma, lisans doğrulama veya çevrimiçi anti-cheat sistemini kırmaz, devre dışı bırakmaz veya aşmaz. Yalnızca kullanıcının kendi cihazındaki erişilebilir ses/arşiv dosyaları üzerinde yerel ve geri alınabilir işlem yapmak üzere çalışır; çevrimiçi/çok oyunculu oyunların kullanım koşullarına uymak tamamen kullanıcının sorumluluğundadır.
+4. **Ses Klonlama, Kişilik Hakları (TMK m. 24 / KVKK) ve EU AI Act (Madde 50) Uyumu:** Bir gerçek kişinin veya seslendirme sanatçısının açık rızası olmaksızın sesini klonlamak, taklit etmek, kamuya yaymak ya da yanıltıcı, hak ihlaline yol açan veya zararlı içerik üretmek hukuka aykırı olabilir ve doğabilecek tüm hukuki/cezai sorumluluk münhasıran kullanıcıya aittir. Bu araçla üretilen sentetik seslerin kamuya açık olarak paylaşılması halinde, içeriğin yapay zekâ tarafından üretildiği açık ve anlaşılır şekilde belirtilmelidir (EU AI Act Madde 50 şeffaflık yükümlülüğü kapsamında).
+5. **Lisans Ayrımı:** Bu depoda yer alan kaynak kodları **[MIT Lisansı](LICENSE)** kapsamındadır. Ancak kullanıcı tarafından haricen indirilen yapay zekâ modelleri (örneğin **Coqui XTTS v2 — CPML ticari olmayan lisans**, **VoxCPM2**, **Chatterbox Multilingual**, **Seed-VC**, **faster-whisper**, **HTDemucs**) ve üçüncü parti araçlar (**FFmpeg**, **RPKG-Tool**, **vgmstream**, **ww2ogg**, **wav2wem** vb.) kendi ayrı lisans ve kullanım şartlarına tabidir.
+
+---
+
+## ⚖️ English Legal Disclaimer
+
+1. **Unofficial & Independent Software:** **SesAI Dublaj Stüdyosu** is an independent, unofficial open-source tool. It is not affiliated with, endorsed by, sponsored by, or officially connected to IO Interactive, HITMAN, Audiokinetic Wwise, Epic Games, Google, ElevenLabs, or any other mentioned game publisher or vendor. All trademarks, game titles, and product names remain the property of their respective owners.
+2. **No Copyrighted Assets & Personal Non-Commercial Use Only:** This repository does **not** host, distribute, or bundle any copyrighted game assets, dialogue scripts, audio files, game archives (`.rpkg`, `.wwes`, `.wem`, `.wav`), AI model weights (`.pt`, `.safetensors`, `.bin`), or external third-party executables/libraries (`.exe`, `.dll`). The software is intended strictly for **non-commercial personal use**, accessibility, and experimentation on games legally owned by the user.
+3. **DRM / DMCA §1201 & Turkish Copyright Law (FSEK Art. 72) Compliance:** This software does **not** crack, bypass, defeat, or circumvent any Digital Rights Management (DRM), encryption, copy-protection, license-check, or online anti-cheat system. Users are solely responsible for complying with the EULA and Terms of Service of any game or online service they interact with.
+4. **Voice Cloning, Personality Rights (Turkish Civil Code / TMK Art. 24 & KVKK) & EU AI Act (Article 50) Compliance:** Cloning or distributing the voice of any real individual or voice actor without explicit consent, or using synthetic audio for impersonation, deception, or unlawful purposes, is strictly the user's sole legal responsibility. Whenever synthetic speech generated with this tool is shared publicly, users must clearly disclose that the audio is AI-generated in accordance with applicable transparency obligations (including EU AI Act Article 50).
+5. **License Separation:** The original source code in this repository is licensed under the **[MIT License](LICENSE)**. Externally downloaded AI models (such as **Coqui XTTS v2 under the non-commercial CPML**, **VoxCPM2**, **Chatterbox Multilingual**, **Seed-VC**, **faster-whisper**, **HTDemucs**) and third-party utilities (**FFmpeg**, **RPKG-Tool**, **vgmstream**, **ww2ogg**, **wav2wem**, etc.) are governed exclusively by their own respective licenses and terms.
 
 ---
 

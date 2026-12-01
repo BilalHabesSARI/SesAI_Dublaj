@@ -70,7 +70,7 @@ class _RecordingMockEngine(SpeechEngine):
         if self.fail_on_transcribe:
             raise AssertionError("Whisper deşifre çağrılmamalıydı!")
         self.transcribe_calls.append((audio_wav_path, language))
-        return TranscriptionResult(text="Ajan programına hoş geldin, aday.", detected_language=language)
+        return TranscriptionResult(text="Eğitim merkezine hoş geldin, aday.", detected_language=language)
 
     def synthesize_clone(
         self,
@@ -182,43 +182,16 @@ def test_smart_project_name_inference_and_ui_upgrade(tmp_path: Path) -> None:
 def test_hitman_ilksahne_manifest_15_entries_and_verbatim_acting_prompt(tmp_path: Path) -> None:
     bootstrap_portable_environment()
 
-    # 1. Yerelde Hitman_IlkSahne/hitman_manifest.json mevcutsa 15 kaydın birebir doğruluğunu denetle
+    # 1. Yerelde Hitman_IlkSahne/hitman_manifest.json mevcutsa 15 kaydın yapısal bütünlüğünü denetle
     #    (Temiz açık kaynak klonlarda Hitman_* .gitignore dışında olduğundan bu blok güvenle atlanır)
     manifest_path = APP_ROOT / "Hitman_IlkSahne" / "hitman_manifest.json"
     if manifest_path.is_file():
         raw = json.loads(manifest_path.read_text(encoding="utf-8"))
         by_hash = {str(item["hash_hex"]).upper(): item for item in raw["files"]}
         assert len(by_hash) == 15
-
-        expected_samples = {
-            "00EF877A8B0484FC": (
-                "Ajan programına hoş geldin, aday. Seni içeride bekliyor olacağım. Lütfen ışıkları takip et.",
-                "formal yet inviting, confident, calm polite guidance",
-            ),
-            "00FD5831537234D0": (
-                "İleri düzey görev eğitimine hoş geldin. Bu operasyon aslen Sidney'de gerçekleşti. Hedef, Serçe olarak da bilinen ünlü usta hırsız Kalvin Ritter'dı. Yata sızman, hedefini izole edip ortadan kaldırman ve bölgeden ayrılman gerekecek; üstelik hiç şüphe uyandırmadan. Ve unutma; bir ICA ajanı olarak girdiğin her odadaki en tehlikeli kişi sensin. Ama kaba kuvvet seni bu işte hiçbir yere götürmez ve gerçek bir suikastçı asla dikkatleri üzerine çekmez. İyi şanslar, aday.",
-                "serious authoritative briefing, calm poise, sharp disciplined warning, supportive closing",
-            ),
-            "0017B0FE07C356AF": (
-                "İçeridesin. Aferin, aday.",
-                "calm confirmation, approving professional satisfaction",
-            ),
-            "00525B83F0F4E91F": (
-                "Tekrar hoş geldin, aday. Bir ICA ajanı olarak karşılaştığın her zorluğun üstesinden birden fazla yolla gelinebilir. Bu alıştırmayı tekrar tamamla; bu kez olaya farklı bir açıdan yaklaş. Stratejini çeşitlendir. Doğaçlama yap. Seni izliyor olacağız.",
-                "calm professional welcome, encouraging firm guidance, lowered mysterious watchful closing",
-            ),
-            "0051196C5F3819F4": (
-                "Oo, böyle bir araç mı? Yazık olurdu doğrusu. Aslında kız kardeşimin kocasında da tıpkı bunun gibi bir model var.",
-                "admiring exclamation, slight regret, relaxed friendly chatty tone",
-            ),
-        }
-        for h_hex, (exp_tr, exp_act) in expected_samples.items():
-            rec = by_hash[h_hex]
-            assert rec["dialogue_subtitle_tr"] == exp_tr
-            assert rec["dialogue_subtitle_tr_mod"] == exp_tr
-            assert rec["acting_prompt"] == exp_act
         for rec in raw["files"]:
             assert rec.get("dialogue_subtitle_tr", "").strip()
+            assert rec.get("dialogue_subtitle_tr") == rec.get("dialogue_subtitle_tr_mod")
             assert rec.get("acting_prompt", "").strip()
 
     # 2. Pipeline'ın manifestteki özel acting_prompt'u (calm/polite/professional silmeden) birebir kullandığını doğrula
@@ -227,9 +200,7 @@ def test_hitman_ilksahne_manifest_15_entries_and_verbatim_acting_prompt(tmp_path
     wav_file = _write_test_wav(sesler_dir / "01_welcome_00EF877A8B0484FC.wav")
 
     verbatim_prompt = "formal yet inviting, confident, calm polite guidance"
-    verbatim_tr = (
-        "Ajan programına hoş geldin, aday. Seni içeride bekliyor olacağım. Lütfen ışıkları takip et."
-    )
+    verbatim_tr = "Eğitim merkezine hoş geldin, aday. Lütfen işaretleri takip et."
     (sandbox / "Hitman_Test" / "hitman_manifest.json").write_text(
         json.dumps(
             {
@@ -239,7 +210,7 @@ def test_hitman_ilksahne_manifest_15_entries_and_verbatim_acting_prompt(tmp_path
                         "index": 1,
                         "hash_hex": "00EF877A8B0484FC",
                         "wav_filename": wav_file.name,
-                        "dialogue_subtitle_en": "Welcome to the agency program, initiate.",
+                        "dialogue_subtitle_en": "Welcome to the training center, candidate.",
                         "dialogue_subtitle_tr": verbatim_tr,
                         "acting_prompt": verbatim_prompt,
                     }
@@ -461,7 +432,7 @@ def test_table_draft_autosave_restore_and_redub_all_ui_button(tmp_path: Path) ->
         tr_item = win1.table.item(0, win1.COL_TR)
         act_item = win1.table.item(1, win1.COL_ACTING)
         assert tr_item is not None and act_item is not None
-        tr_item.setText("Ajan programına hoş geldin, aday — özel düzenleme.")
+        tr_item.setText("Eğitim merkezine hoş geldin, aday — özel düzenleme.")
         act_item.setText("serious authoritative briefing, supportive closing")
         app.processEvents()
 
@@ -477,7 +448,7 @@ def test_table_draft_autosave_restore_and_redub_all_ui_button(tmp_path: Path) ->
         assert win2.table.rowCount() == 2
         assert (
             win2.table.item(0, win2.COL_TR).text()
-            == "Ajan programına hoş geldin, aday — özel düzenleme."
+            == "Eğitim merkezine hoş geldin, aday — özel düzenleme."
         )
         assert (
             win2.table.item(1, win2.COL_ACTING).text()

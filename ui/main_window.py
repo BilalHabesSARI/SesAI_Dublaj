@@ -289,7 +289,7 @@ class MainWindow(QMainWindow):
         title = QLabel("🎙️ SesAI Dublaj Stüdyosu")
         title.setObjectName("AppTitle")
         subtitle = QLabel(
-            "VoxCPM2 48 kHz • Trendyol-TTS • Chatterbox • XTTS v2 • ElevenLabs • Otomatik Dublaj Yönetmeni • SHA-256 Yedekli"
+            "VoxCPM2 48 kHz • Chatterbox • XTTS v2 • ElevenLabs • Otomatik Dublaj Yönetmeni • SHA-256 Yedekli"
         )
         subtitle.setObjectName("AppSubtitle")
         title_col.addWidget(title)
@@ -599,7 +599,7 @@ class MainWindow(QMainWindow):
         self.voxcpm_cfg_spin.setValue(2.00)
         self.voxcpm_cfg_spin.setMinimumWidth(88)
         self.voxcpm_cfg_spin.setToolTip(
-            "VoxCPM2 / Trendyol-TTS 48 kHz CFG Değeri (Varsayılan: 2.00; 1.50 = daha esnek tonlama, 2.00 = daha temiz ve kararlı)"
+            "VoxCPM2 48 kHz CFG Değeri (Varsayılan: 2.00; 1.50 = daha esnek tonlama, 2.00 = daha temiz ve kararlı)"
         )
         vox_row.addWidget(self.voxcpm_cfg_spin)
 
@@ -1681,10 +1681,9 @@ class MainWindow(QMainWindow):
     def _refresh_summary_strip(self) -> None:
         tts = self._current_tts_engine_type()
         if tts.is_voxcpm:
-            v_lbl = "VoxCPM2 48kHz" if tts is TTSEngineType.VOXCPM2 else "Trendyol-TTS 48kHz"
             act_flag = " | 🎭Duygu" if self.use_acting_prompt_chk.isChecked() else ""
             self.chip_engine.setText(
-                f"🎙️ {v_lbl} (CFG: {self.voxcpm_cfg_spin.value():.2f} | Adım: {self.voxcpm_steps_spin.value()}{act_flag})"
+                f"🎙️ VoxCPM2 48kHz (CFG: {self.voxcpm_cfg_spin.value():.2f} | Adım: {self.voxcpm_steps_spin.value()}{act_flag})"
             )
         elif tts is TTSEngineType.CHATTERBOX_MULTILINGUAL:
             self.chip_engine.setText(

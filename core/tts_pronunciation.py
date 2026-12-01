@@ -1,7 +1,7 @@
 """TTS Telaffuz Sözlüğü (Kısaltma ve Özel Okunuş Eşleştirme Katmanı).
 
 Tablodaki Türkçe dublaj metni okunaklı haliyle (`ICA`) kalırken, yalnızca TTS
-seslendirme motoruna (VoxCPM2, Trendyol-TTS, Chatterbox, XTTS, ElevenLabs)
+seslendirme motoruna (VoxCPM2, Chatterbox, XTTS v2, ElevenLabs)
 gönderilen metin üzerinde tam kelime eşleşmesiyle telaffuz dönüşümü uygular.
 
 Veriler yalnızca proje içindeki `./_veri/tts_telaffuz.json` dosyasında saklanır.

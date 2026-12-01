@@ -25,7 +25,6 @@ class TTSEngineType(str, Enum):
     """Seçilebilir yeni nesil seslendirme / ses klonlama motorları."""
 
     VOXCPM2 = "voxcpm2"
-    TRENDYOL_TTS = "trendyol_tts"
     CHATTERBOX_MULTILINGUAL = "chatterbox_multilingual"
     XTTS_V2 = "xtts_v2"
     ELEVENLABS_TTS = "elevenlabs_tts"
@@ -35,7 +34,6 @@ class TTSEngineType(str, Enum):
     def label_tr(self) -> str:
         mapping = {
             TTSEngineType.VOXCPM2: "VoxCPM2 (48 kHz — Duygu & Ses Klonlama Önerilen)",
-            TTSEngineType.TRENDYOL_TTS: "Trendyol-TTS (VoxCPM2 Türkçe İnce Ayar — 48 kHz)",
             TTSEngineType.CHATTERBOX_MULTILINGUAL: "Chatterbox Multilingual (Resemble AI)",
             TTSEngineType.XTTS_V2: "Coqui XTTS v2 (Klasik Açık Kaynak)",
             TTSEngineType.ELEVENLABS_TTS: "ElevenLabs API — Multilingual v2 (TTS)",
@@ -45,12 +43,10 @@ class TTSEngineType(str, Enum):
 
     @property
     def is_voxcpm(self) -> bool:
-        return self in (TTSEngineType.VOXCPM2, TTSEngineType.TRENDYOL_TTS)
+        return self is TTSEngineType.VOXCPM2
 
     @property
     def voxcpm_repo_id(self) -> str:
-        if self is TTSEngineType.TRENDYOL_TTS:
-            return "Trendyol/Trendyol-TTS"
         return "openbmb/VoxCPM2"
 
     @property
@@ -61,7 +57,6 @@ class TTSEngineType(str, Enum):
     def is_open_source(self) -> bool:
         return self in (
             TTSEngineType.VOXCPM2,
-            TTSEngineType.TRENDYOL_TTS,
             TTSEngineType.CHATTERBOX_MULTILINGUAL,
             TTSEngineType.XTTS_V2,
         )

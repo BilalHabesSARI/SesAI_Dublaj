@@ -2,20 +2,19 @@
 
 Seçilebilir Açık Kaynak Ses Motorları:
   1. VoxCPM2 (48 kHz — Duygu & Ses Klonlama Önerilen, openbmb/VoxCPM2)
-  2. Trendyol-TTS (VoxCPM2 Türkçe İnce Ayar — 48 kHz, Trendyol/Trendyol-TTS)
-  3. Chatterbox Multilingual (Resemble AI — 24 kHz, language_id="tr",
+  2. Chatterbox Multilingual (Resemble AI — 24 kHz, language_id="tr",
      exaggeration ve cfg_weight kontrollü sinematik konuşma klonlama)
-  4. Coqui XTTS v2 (Klasik 24 kHz çok dilli ses klonlama)
+  3. Coqui XTTS v2 (Klasik 24 kHz çok dilli ses klonlama)
 
 RTX 4070 12 GB VRAM Bellek Yönetimi:
-- Aynı anda yalnızca TEK bir ağır GPU modeli (Whisper, VoxCPM2, Trendyol-TTS,
+- Aynı anda yalnızca TEK bir ağır GPU modeli (Whisper, VoxCPM2,
   Chatterbox veya XTTS v2) VRAM'de tutulur; aşama geçişlerinde ve motor
   değişimlerinde önceki model derhal serbest bırakılır (`gc.collect()` +
   `torch.cuda.synchronize()` + `torch.cuda.empty_cache()` +
   `torch.cuda.ipc_collect()`). Böylece pik VRAM kullanımı ~4.5-6.0 GB düzeyinde
   kalarak 12 GB RTX 4070 üzerinde OOM (bellek taşması) riski sıfırlanır.
 - Windows ve çoklu iş parçacıklı Qt ortamında Triton / CUDA Graph çökmesi
-  yaşamamak için VoxCPM2 / Trendyol-TTS modelleri `load_denoiser=False,
+  yaşamamak için VoxCPM2 modelleri `load_denoiser=False,
   optimize=False` ile yüklenir.
 - Tüm HuggingFace, Torch ve Coqui TTS ağırlıkları yalnızca `./_modeller/`
   dizinine indirilir.
@@ -90,7 +89,7 @@ class LocalGPUNotReadyError(RuntimeError):
 
 
 class LocalGPUEngine(SpeechEngine):
-    """Yerel NVIDIA CUDA üzerinde çalışan Whisper + VoxCPM2 (48 kHz) / Trendyol-TTS / Chatterbox / XTTS v2 motoru."""
+    """Yerel NVIDIA CUDA üzerinde çalışan Whisper + VoxCPM2 (48 kHz) / Chatterbox / XTTS v2 motoru."""
 
     mode = EngineMode.LOCAL_GPU
 
@@ -176,7 +175,6 @@ class LocalGPUEngine(SpeechEngine):
         avail_tts: list[str] = []
         if st["voxcpm"]:
             avail_tts.append(TTSEngineType.VOXCPM2.value)
-            avail_tts.append(TTSEngineType.TRENDYOL_TTS.value)
         if st["chatterbox_multilingual"]:
             avail_tts.append(TTSEngineType.CHATTERBOX_MULTILINGUAL.value)
         if st["xtts_v2"]:
@@ -188,8 +186,8 @@ class LocalGPUEngine(SpeechEngine):
         if not st["faster_whisper"]:
             missing.append("faster-whisper")
 
-        if required_tts in (TTSEngineType.VOXCPM2, TTSEngineType.TRENDYOL_TTS) and not st["voxcpm"]:
-            missing.append("voxcpm (VoxCPM2 / Trendyol-TTS 48 kHz)")
+        if required_tts is TTSEngineType.VOXCPM2 and not st["voxcpm"]:
+            missing.append("voxcpm (VoxCPM2 48 kHz)")
         elif required_tts is TTSEngineType.CHATTERBOX_MULTILINGUAL and not st["chatterbox_multilingual"]:
             missing.append("chatterbox-tts (Chatterbox Multilingual)")
         elif required_tts is TTSEngineType.XTTS_V2 and not st["xtts_v2"]:

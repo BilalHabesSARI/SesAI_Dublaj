@@ -368,7 +368,7 @@ def test_all_models_503_fast_switch_and_free_backup_translator(tmp_path: Path) -
         ),
         BatchLineInput(
             item_id="L00002",
-            source_text="Welcome to your safehouse, Agent 47. Good luck.",
+            source_text="Welcome to the training base, Agent 47. Good luck.",
             duration_sec=3.6,
             lufs=-23.0,
         ),

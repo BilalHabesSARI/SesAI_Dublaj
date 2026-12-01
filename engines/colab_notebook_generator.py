@@ -31,10 +31,9 @@ Bu defter, **SesAI Dublaj Stüdyosu** masaüstü uygulamasının yerel ekran kar
 
 ### Desteklenen Bulut Yetenekleri
 - **Deşifre:** `faster-whisper` (`large-v3-turbo`, PyAV `metadata_errors` korumalı)
-- **Ses Motoru 1 (Yeni Varsayılan — 48 kHz):** **VoxCPM2** (`openbmb/VoxCPM2`, Controllable Voice Cloning + `acting_prompt` duygu yönlendirmesi)
-- **Ses Motoru 2 (48 kHz Türkçe İnce Ayar):** **Trendyol-TTS** (`Trendyol/Trendyol-TTS`)
-- **Ses Motoru 3 (24 kHz Sinematik):** **Chatterbox Multilingual** (Resemble AI, `language_id="tr"`, `exaggeration` & `cfg_weight` kontrollü)
-- **Ses Motoru 4 (Klasik):** **Coqui XTTS v2**
+- **Ses Motoru 1 (Varsayılan — 48 kHz):** **VoxCPM2** (`openbmb/VoxCPM2`, Controllable Voice Cloning + `acting_prompt` duygu yönlendirmesi)
+- **Ses Motoru 2 (24 kHz Sinematik):** **Chatterbox Multilingual** (Resemble AI, `language_id="tr"`, `exaggeration` & `cfg_weight` kontrollü)
+- **Ses Motoru 3 (Klasik):** **Coqui XTTS v2**
 - **Arka Plan Koruma:** **Meta HTDemucs** (`POST /separate` — konuşmayı müzik/efektten ayırır)
 - **Güvenlik:** Hesap gerektirmeyen ücretsiz `cloudflared` tüneli + tek kullanımlık Bearer Token
 
@@ -45,7 +44,7 @@ Bu defter, **SesAI Dublaj Stüdyosu** masaüstü uygulamasının yerel ekran kar
 """
 
     cell_2_setup = r'''# ==============================================================================
-# HÜCRE 1: GPU Kontrolü, VoxCPM2 (48 kHz), Trendyol-TTS, Chatterbox, XTTS v2, Demucs, faster-whisper ve cloudflared
+# HÜCRE 1: GPU Kontrolü, VoxCPM2 (48 kHz), Chatterbox, XTTS v2, Demucs, faster-whisper ve cloudflared
 # ==============================================================================
 import os
 import subprocess
@@ -65,7 +64,7 @@ if gpu_check.returncode != 0:
     )
 print("✅ Algılanan GPU:", gpu_check.stdout.strip())
 
-print("\n📦 Sinematik dublaj paketleri kuruluyor (VoxCPM2 48 kHz, Trendyol-TTS, Chatterbox, XTTS v2, Demucs, faster-whisper)...")
+print("\n📦 Sinematik dublaj paketleri kuruluyor (VoxCPM2 48 kHz, Chatterbox, XTTS v2, Demucs, faster-whisper)...")
 !apt-get -qq update && apt-get -qq install -y ffmpeg > /dev/null
 # Python 3.12/3.13 + faster-whisper + VoxCPM2 + Chatterbox + Coqui TTS 0.28+ ortak uyumlu sürümler:
 # - av>=11,<18 : PyAV 18+ metadata_errors hatasını önler
@@ -165,7 +164,7 @@ HAS_DEMUCS = False
 try:
     from voxcpm import VoxCPM
     HAS_VOXCPM = True
-    AVAILABLE_TTS.extend(["voxcpm2", "trendyol_tts"])
+    AVAILABLE_TTS.append("voxcpm2")
 except Exception as e:
     print(f"⚠️ VoxCPM2 yüklenemedi: {e}")
 
@@ -229,8 +228,8 @@ def get_tts_model(engine_name: str):
         _active_tts_name = None
         _free_vram()
 
-    if engine_name in ("voxcpm2", "trendyol_tts"):
-        repo_id = "Trendyol/Trendyol-TTS" if engine_name == "trendyol_tts" else "openbmb/VoxCPM2"
+    if engine_name == "voxcpm2":
+        repo_id = "openbmb/VoxCPM2"
         print(f"⏳ {engine_name} ({repo_id}, 48 kHz) GPU'ya yükleniyor...")
         _active_tts_model = VoxCPM.from_pretrained(
             hf_model_id=repo_id,
@@ -360,7 +359,7 @@ async def synthesize(
                 if torch.cuda.is_available():
                     torch.cuda.manual_seed_all(seed_val)
             active_name, model = get_tts_model(tts_engine)
-            if active_name in ("voxcpm2", "trendyol_tts"):
+            if active_name == "voxcpm2":
                 clean_act = (acting_prompt or "").strip().strip("()")
                 if use_acting_prompt in ("1", "true", "True") and clean_act and not cleaned_text.startswith("("):
                     vox_text = f"({clean_act}){cleaned_text}"

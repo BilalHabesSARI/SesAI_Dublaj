@@ -36,7 +36,7 @@ class AppConfig:
     colab_token: str = ""
     colab_timeout_sec: int = 300
 
-    # VoxCPM2 & Trendyol-TTS (48 kHz Controllable Voice Cloning) kontrolleri
+    # VoxCPM2 (48 kHz Controllable Voice Cloning) kontrolleri
     voxcpm_cfg_value: float = 2.00
     voxcpm_timesteps: int = 16
     use_acting_prompt: bool = True

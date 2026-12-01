@@ -35,7 +35,6 @@ def test_generate_valid_colab_notebook() -> None:
     assert "_safe_torchaudio_load" in joined_src
     assert "voxcpm" in joined_src
     assert "openbmb/VoxCPM2" in joined_src
-    assert "Trendyol/Trendyol-TTS" in joined_src
     assert "load_denoiser=False" in joined_src
     assert "optimize=False" in joined_src
     assert "acting_prompt" in joined_src
@@ -106,7 +105,6 @@ def test_local_gpu_cuda_whisper_chatterbox_xtts_demucs_ready() -> None:
     health = eng.health_check()
     assert health.ok is True
     assert "voxcpm2" in health.available_tts_engines
-    assert "trendyol_tts" in health.available_tts_engines
     assert "chatterbox_multilingual" in health.available_tts_engines
     assert "xtts_v2" in health.available_tts_engines
     assert "Seed-VC STS" in health.message

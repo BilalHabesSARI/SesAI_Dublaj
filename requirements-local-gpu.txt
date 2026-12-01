@@ -1,5 +1,5 @@
 # SesAI Dublaj Stüdyosu - Yerel NVIDIA CUDA GPU Modu (RTX 4070 12 GB VRAM Optimize)
-# Python 3.12 + CUDA + VoxCPM2 (48 kHz) + Trendyol-TTS + Seed-VC (Sıfır Eğitimli STS) + Chatterbox + XTTS v2 + faster-whisper + Meta HTDemucs
+# Python 3.12 + CUDA + VoxCPM2 (48 kHz) + Seed-VC (Sıfır Eğitimli STS) + Chatterbox + XTTS v2 + faster-whisper + Meta HTDemucs
 # Tüm sürüm aralıkları numpy<2.0.0 ve Python 3.12 ile çakışmasız çalışacak şekilde sabitlenmiştir.
 
 numpy>=1.26.4,<2.0.0

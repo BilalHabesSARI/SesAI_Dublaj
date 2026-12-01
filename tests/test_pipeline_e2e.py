@@ -653,8 +653,8 @@ def test_whisper_transcription_cache_and_hitman_manifest_tr_subtitle_priority() 
                     "hash_hex": "0063350CB7FDD8A4",
                     "wav_filename": wav1.name,
                     "friendly_name": "ed002_onboarding_diana_001",
-                    "dialogue_subtitle_en": "Welcome to your safehouse, 47.",
-                    "dialogue_subtitle_tr_mod": "Güvenli evine hoş geldin, 47!",
+                    "dialogue_subtitle_en": "Welcome to the mission base, operative.",
+                    "dialogue_subtitle_tr_mod": "Görev üssüne hoş geldin, operatör!",
                 },
                 {
                     "index": 2,
@@ -729,8 +729,8 @@ def test_whisper_transcription_cache_and_hitman_manifest_tr_subtitle_priority() 
         assert len(translator.translated_item_ids) == 1  # Yalnızca 2. dosya çevirmene gönderildi!
         l1 = next(x for x in lines1 if x.rel_path == wav1.name)
         l2 = next(x for x in lines1 if x.rel_path == wav2.name)
-        assert l1.source_text == "Welcome to your safehouse, 47."
-        assert l1.translated_text == "Güvenli evine hoş geldin, 47!"
+        assert l1.source_text == "Welcome to the mission base, operative."
+        assert l1.translated_text == "Görev üssüne hoş geldin, operatör!"
         assert l1.acting_prompt
         assert l2.source_text == "Stay sharp, 47!"
         assert l2.translated_text == "Tetikte kal 47!"
@@ -780,7 +780,7 @@ def test_hitman_manifest_en_only_skips_whisper_and_populates_ui_table(tmp_path: 
         sf.write(str(wav_diana), sig, 48000, subtype="PCM_16")
 
         exact_en_text = (
-            "Welcome to your safehouse, 47. Everything is at stake. Good luck, 47."
+            "Welcome to the mission base, operative. Everything is ready. Good luck."
         )
         manifest_payload = {
             "schema_version": 1,

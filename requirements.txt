@@ -1,6 +1,6 @@
 # SesAI Dublaj Stüdyosu — Çekirdek Bağımlılıklar (v1.0 Beta)
 # Tamamen izole .venv içine kurulur; sistem dizinlerine yazmaz.
-# Not: Yerel NVIDIA CUDA GPU ses modelleri (VoxCPM2, Trendyol-TTS, Seed-VC,
+# Not: Yerel NVIDIA CUDA GPU ses modelleri (VoxCPM2, Seed-VC,
 # Chatterbox, XTTS v2, faster-whisper, HTDemucs) için ayrıca
 # `requirements-local-gpu.txt` ve `yerel_gpu_kur.bat` dosyalarına bakın.
 

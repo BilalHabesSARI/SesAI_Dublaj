@@ -563,7 +563,7 @@ class FFmpegManager:
         max_duration_sec: float = 20.0,
         trim_edge_silence: bool = True,
     ) -> Path:
-        """VoxCPM2 (48 kHz), Trendyol-TTS, Chatterbox, XTTS v2 ve ElevenLabs IVC için temiz referans WAV hazırlar.
+        """VoxCPM2 (48 kHz), Chatterbox, XTTS v2 ve ElevenLabs IVC için temiz referans WAV hazırlar.
 
         - Orijinal dosyaya (`src_path`) kesinlikle dokunmaz; `./_temp/` altında temiz kopya üretir.
         - Tek kanal (Mono) ve hedef örnekleme hızına (varsayılan 48000 Hz) dönüştürür.

@@ -632,7 +632,7 @@ def _extract_chunk29_subtitles_from_dlge(
     _run_rpkg_cli(["-output_path", str(json_out), "-extract_dlge_to_json_from", str(dlge_work)])
 
     def _clean_dlge_text(raw: str) -> str:
-        # //[DIANA]\\//(0,2.652)\\Welcome to your safehouse, 47. -> temiz metin
+        # //[SPEAKER]\\//(0,2.652)\\Sample dialogue text. -> temiz metin
         cleaned = re.sub(r"//\[[^\]]*\]\\\\", "", raw)
         cleaned = re.sub(r"//\([0-9.,]+\)\\\\", " ", cleaned)
         cleaned = re.sub(r"\s+", " ", cleaned).strip()
