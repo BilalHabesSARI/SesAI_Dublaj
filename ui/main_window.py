@@ -1636,6 +1636,7 @@ class MainWindow(QMainWindow):
             vad_min_speech_ms=self.config.vad_min_speech_ms,
             whisper_model_local=self.local_whisper_combo.currentText().strip() or "large-v3-turbo",
             local_unload_between_stages=self.local_unload_chk.isChecked(),
+            eula_tekrar_sorma=bool(self.config.eula_tekrar_sorma),
         )
         self.config = cfg
         if save:

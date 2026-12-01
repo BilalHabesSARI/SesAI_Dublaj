@@ -88,6 +88,9 @@ class AppConfig:
     whisper_model_local: str = "large-v3-turbo"
     local_unload_between_stages: bool = True
 
+    # Yasal Uyarı / Kullanım Koşulları (EULA) tercihi (kod varsayılanı her zaman False)
+    eula_tekrar_sorma: bool = False
+
     def get_engine_mode(self) -> EngineMode:
         try:
             return EngineMode(self.engine_mode)

@@ -32,8 +32,8 @@ from core.hitman_manager import (
     uninstall_scene_patch,
 )
 from core.portable_env import APP_ROOT, TEMP_DIR, bootstrap_portable_environment
-from tools.hitman_bridge import _inspect_packagedefinition_partitions
-from tools.hitman_repack import CHUNK0_RPKGV2_META_BYTES, CHUNK29_RPKGV2_META_BYTES
+from tools.hitman_bridge import RPKG_CLI_EXE, _inspect_packagedefinition_partitions
+from tools.hitman_repack import CHUNK0_RPKGV2_META_BYTES, CHUNK29_RPKGV2_META_BYTES, VGMSTREAM_CLI_EXE
 
 
 def test_discover_hitman_scenes_presets_and_dynamic_chunks(tmp_path: Path) -> None:
@@ -172,7 +172,11 @@ def test_collect_existing_hashes_and_multi_package_merge_newest_wins(tmp_path: P
 def test_read_only_extract_excludes_previous_hashes_and_cleans_temp(tmp_path: Path) -> None:
     bootstrap_portable_environment()
     real_rt = Path(DEFAULT_HITMAN_RUNTIME_DIR)
-    if not (real_rt / "chunk0.rpkg").is_file():
+    if (
+        not (real_rt / "chunk0.rpkg").is_file()
+        or not RPKG_CLI_EXE.is_file()
+        or not VGMSTREAM_CLI_EXE.is_file()
+    ):
         return
 
     scenes = discover_hitman_scenes(real_rt, state_path=tmp_path / "state.json")

@@ -18,6 +18,7 @@ bootstrap_portable_environment()
 from PySide6.QtWidgets import QApplication
 
 from engines.colab_notebook_generator import DEFAULT_NOTEBOOK_PATH, generate_colab_notebook
+from ui.eula_dialog import ensure_eula_accepted
 from ui.main_window import MainWindow
 from ui.theme import DARK_THEME_QSS
 
@@ -33,6 +34,11 @@ def main() -> int:
     app = QApplication(sys.argv)
     app.setApplicationName("SesAI Dublaj Stüdyosu")
     app.setStyleSheet(DARK_THEME_QSS)
+
+    # Zorunlu Yasal Uyarı / Kullanım Koşulları (EULA) penceresi — reddedilirse ana pencere hiç açılmaz
+    if not ensure_eula_accepted():
+        cleanup_temp_dir(keep_root=True)
+        return 0
 
     window = MainWindow()
     window.show()
